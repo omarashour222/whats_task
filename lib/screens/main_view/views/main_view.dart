@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:whats_task/screens/chats_screen/views/chats_screen.dart';
+import 'package:whats_task/screens/setting_screen/views/setting_screen.dart';
 import 'package:whats_task/screens/status_screen/views/status_screen.dart';
 
 class MainViewController extends GetxController {
@@ -22,7 +23,7 @@ class MainView extends StatelessWidget {
     Center(child: Text('Calls')),
     Center(child: Text('Communities')),
     ChatsScreen(),
-    Center(child: Text('Settings')),
+    SettingScreen(),
   ];
 
   @override
@@ -32,8 +33,14 @@ class MainView extends StatelessWidget {
         () => SizedBox(
           height: 80,
           child: BottomNavigationBar(
-            backgroundColor: Color(0xfff4f4f4),
-            selectedItemColor: Colors.black,
+            backgroundColor:
+                Theme.of(context).brightness == Brightness.dark
+                    ? const Color.fromARGB(97, 0, 0, 0)
+                    : Color(0xfff4f4f4),
+            selectedItemColor:
+                Theme.of(context).brightness == Brightness.dark
+                    ? Colors.white
+                    : Colors.black,
             unselectedItemColor: const Color(0xFF92929D),
             unselectedLabelStyle: TextStyle(fontSize: 10),
             selectedLabelStyle: TextStyle(fontSize: 10),

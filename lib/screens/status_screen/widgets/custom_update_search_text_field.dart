@@ -17,7 +17,10 @@ class CustomUpdateSearchTextField extends StatelessWidget {
           hintText: 'Search',
           hintStyle: TextStyle(color: Color(0xff6c6c6c)),
           contentPadding: const EdgeInsets.symmetric(vertical: 9),
-          fillColor: Color(0xfff4f4f4),
+          fillColor:
+              Theme.of(context).brightness == Brightness.dark
+                  ? const Color(0xff222222)
+                  : const Color(0xfff4f4f4),
           filled: true,
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),

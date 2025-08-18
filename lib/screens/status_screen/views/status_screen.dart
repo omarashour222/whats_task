@@ -17,8 +17,17 @@ class StatusScreen extends StatelessWidget {
           padding: const EdgeInsets.only(top: 20.0),
           child: CircleAvatar(
             radius: 15,
-            child: Icon(Icons.more_horiz, color: Colors.black),
-            backgroundColor: const Color(0xfff4f4f4),
+            child: Icon(
+              Icons.more_horiz,
+              color:
+                  Theme.of(context).brightness == Brightness.dark
+                      ? Colors.white
+                      : Colors.black,
+            ),
+            backgroundColor:
+                Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xff222222)
+                    : const Color(0xfff4f4f4),
           ),
         ),
       ),
@@ -44,20 +53,32 @@ class StatusScreen extends StatelessWidget {
                   const Spacer(),
                   CircleAvatar(
                     radius: 15,
-                    backgroundColor: const Color(0xfff4f4f4),
-                    child: const Icon(
+                    backgroundColor:
+                        Theme.of(context).brightness == Brightness.dark
+                            ? const Color(0xff222222)
+                            : const Color(0xfff4f4f4),
+                    child: Icon(
                       CupertinoIcons.camera_fill,
-                      color: Colors.black,
+                      color:
+                          Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white
+                              : Colors.black,
                       size: 18,
                     ),
                   ),
                   const SizedBox(width: 13),
                   CircleAvatar(
                     radius: 15,
-                    backgroundColor: const Color(0xfff4f4f4),
-                    child: const Icon(
+                    backgroundColor:
+                        Theme.of(context).brightness == Brightness.dark
+                            ? const Color(0xff222222)
+                            : const Color(0xfff4f4f4),
+                    child: Icon(
                       Icons.edit,
-                      color: Colors.black,
+                      color:
+                          Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white
+                              : Colors.black,
                       size: 20,
                     ),
                   ),
@@ -87,7 +108,10 @@ class StatusScreen extends StatelessWidget {
                   Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
-                      color: Color(0xfff4f4f4),
+                      color:
+                          Theme.of(context).brightness == Brightness.dark
+                              ? const Color(0xff222222)
+                              : const Color(0xfff4f4f4),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(

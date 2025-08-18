@@ -16,7 +16,10 @@ class CustomSearchTextField extends StatelessWidget {
           hintText: 'Ask Meta AI or Search',
           hintStyle: TextStyle(color: Color(0xff6c6c6c)),
           contentPadding: const EdgeInsets.symmetric(vertical: 9),
-          fillColor: Color(0xfff4f4f4),
+          fillColor:
+              Theme.of(context).brightness == Brightness.dark
+                  ? Color(0xff222222)
+                  : Color(0xfff4f4f4),
           filled: true,
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),

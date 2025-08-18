@@ -13,14 +13,33 @@ class ChatsScreen extends StatelessWidget {
       appBar: AppBar(
         title: CircleAvatar(
           radius: 15,
-          child: Icon(Icons.more_horiz, color: Colors.black),
-          backgroundColor: Color(0xfff4f4f4),
+          child: Icon(
+            Icons.more_horiz,
+            color:
+                Theme.of(context).brightness == Brightness.dark
+                    ? Colors.white
+                    : Colors.black,
+          ),
+          backgroundColor:
+              Theme.of(context).brightness == Brightness.dark
+                  ? const Color(0xff222222)
+                  : const Color(0xfff4f4f4),
         ),
         actions: [
           CircleAvatar(
-            child: Icon(Icons.camera_alt, size: 20, color: Colors.black),
+            child: Icon(
+              Icons.camera_alt,
+              size: 20,
+              color:
+                  Theme.of(context).brightness == Brightness.dark
+                      ? Colors.white
+                      : Colors.black,
+            ),
             radius: 15,
-            backgroundColor: Color(0xfff4f4f4),
+            backgroundColor:
+                Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xff222222)
+                    : const Color(0xfff4f4f4),
           ),
           SizedBox(width: 10),
           CircleAvatar(

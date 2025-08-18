@@ -4,38 +4,53 @@ import 'package:whats_task/screens/chats_screen/cubit/option_cubit.dart';
 import 'package:whats_task/screens/chats_screen/widgets/options.dart';
 
 class OptionsListView extends StatelessWidget {
-  OptionsListView({super.key});
-
-  final List<Map<String, dynamic>> optionsData = [
-    {
-      "text": "All",
-      "bgColor": const Color(0xfff4f4f4),
-      "textColor": const Color(0xff6c6c6c),
-    },
-    {
-      "text": "Unread 92",
-      "bgColor": const Color(0xfff4f4f4),
-      "textColor": const Color(0xff6c6c6c),
-    },
-    {
-      "text": "Favorites 1",
-      "bgColor": const Color(0xfff4f4f4),
-      "textColor": const Color(0xff6c6c6c),
-    },
-    {
-      "text": "Groups 40",
-      "bgColor": const Color(0xfff4f4f4),
-      "textColor": const Color(0xff6c6c6c),
-    },
-    {
-      "text": null,
-      "bgColor": const Color(0xfff4f4f4),
-      "textColor": const Color(0xff6c6c6c),
-    },
-  ];
+  const OptionsListView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> optionsData = [
+      {
+        "text": "All",
+        "bgColor":
+            Theme.of(context).brightness == Brightness.dark
+                ? const Color(0xff222222)
+                : const Color(0xfff4f4f4),
+        "textColor": const Color(0xff6c6c6c),
+      },
+      {
+        "text": "Unread 92",
+        "bgColor":
+            Theme.of(context).brightness == Brightness.dark
+                ? const Color(0xff222222)
+                : const Color(0xfff4f4f4),
+        "textColor": const Color(0xff6c6c6c),
+      },
+      {
+        "text": "Favorites 1",
+        "bgColor":
+            Theme.of(context).brightness == Brightness.dark
+                ? const Color(0xff222222)
+                : const Color(0xfff4f4f4),
+        "textColor": const Color(0xff6c6c6c),
+      },
+      {
+        "text": "Groups 40",
+        "bgColor":
+            Theme.of(context).brightness == Brightness.dark
+                ? const Color(0xff222222)
+                : const Color(0xfff4f4f4),
+        "textColor": const Color(0xff6c6c6c),
+      },
+      {
+        "text": null,
+        "bgColor":
+            Theme.of(context).brightness == Brightness.dark
+                ? const Color(0xff222222)
+                : const Color(0xfff4f4f4),
+        "textColor": const Color(0xff6c6c6c),
+      },
+    ];
+
     return BlocBuilder<OptionCubit, OptionState>(
       builder: (context, state) {
         final cubit = context.read<OptionCubit>();

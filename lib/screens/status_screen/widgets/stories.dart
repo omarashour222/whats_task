@@ -11,7 +11,10 @@ class Stories extends StatelessWidget {
       width: 95,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(17),
-        color: Color(0xfff4f4f4),
+        color:
+            Theme.of(context).brightness == Brightness.dark
+                ? const Color(0xff222222)
+                : const Color(0xfff4f4f4),
         border: Border.all(color: Colors.grey),
       ),
       child: Padding(
