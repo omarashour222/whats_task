@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:whats_task/screens/chats_screen/cubit/option_cubit.dart';
 import 'package:whats_task/screens/main_view/views/main_view.dart';
 
@@ -14,7 +15,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => OptionCubit(),
-      
-    child: MaterialApp(home: MainView(), debugShowCheckedModeBanner: false));
+
+      child: GetMaterialApp(
+        home: MainView(),
+        debugShowCheckedModeBanner: false,
+      ),
+    );
   }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'package:whats_task/const.dart';
+import 'package:whats_task/screens/chat%20deatails%20screen/views/chat_details_screen.dart';
 import 'package:whats_task/screens/chats_screen/widgets/chats_details.dart';
 
 class ChatsDetailsListView extends StatelessWidget {
@@ -23,7 +25,7 @@ class ChatsDetailsListView extends StatelessWidget {
         "unreadCount": 0,
         "image": "assets/images/women2.jpg",
         "colorTime": Colors.grey,
-        'colorChack': Color(0xff6a6c6b),
+        'colorCheck': Color(0xff6a6c6b),
       },
       {
         "name": "Ahmed",
@@ -56,14 +58,49 @@ class ChatsDetailsListView extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder:
-          (c, i) => ChatsDetails(
-            name: chats[i]["name"],
-            lastMessage: chats[i]["lastMessage"],
-            time: chats[i]["time"],
-            unreadCount: chats[i]["unreadCount"],
-            image: chats[i]["image"],
-            colorTime: chats[i]['colorTime'],
-            colorCheck: chats[i]['colorCheck'],
+          (c, i) => GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                PageRouteBuilder(
+                  transitionDuration: const Duration(milliseconds: 300),
+                  reverseTransitionDuration: const Duration(milliseconds: 200),
+                  pageBuilder:
+                      (context, animation, secondaryAnimation) =>
+                          ChatDetailsScreen(),
+                  transitionsBuilder: (
+                    context,
+                    animation,
+                    secondaryAnimation,
+                    child,
+                  ) {
+                    const begin = Offset(1.0, 0.0);
+                    const end = Offset.zero;
+                    const curve = Curves.easeInOut;
+
+                    var tween = Tween(
+                      begin: begin,
+                      end: end,
+                    ).chain(CurveTween(curve: curve));
+                    var offsetAnimation = animation.drive(tween);
+
+                    return SlideTransition(
+                      position: offsetAnimation,
+                      child: child,
+                    );
+                  },
+                ),
+              );
+            },
+            child: ChatsDetails(
+              name: chats[i]["name"],
+              lastMessage: chats[i]["lastMessage"],
+              time: chats[i]["time"],
+              unreadCount: chats[i]["unreadCount"],
+              image: chats[i]["image"],
+              colorTime: chats[i]['colorTime'],
+              colorCheck: chats[i]['colorCheck'],
+            ),
           ),
       separatorBuilder: (c, i) => const Divider(indent: 64, thickness: 0.1),
       itemCount: chats.length,
