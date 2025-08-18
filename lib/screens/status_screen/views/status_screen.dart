@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:whats_task/screens/status_screen/widgets/channels_list_view.dart';
 import 'package:whats_task/screens/status_screen/widgets/custom_update_search_text_field.dart';
 import 'package:whats_task/screens/status_screen/widgets/stories.dart';
 import 'package:whats_task/screens/status_screen/widgets/story_details_list_view.dart';
@@ -23,54 +24,93 @@ class StatusScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.all(15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Updates',
-              style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 5),
-            const CustomUpdateSearchTextField(),
-            const SizedBox(height: 30),
-            Row(
-              children: [
-                const Text(
-                  'Status',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-                ),
-                const Spacer(),
-                CircleAvatar(
-                  radius: 15,
-                  backgroundColor: const Color(0xfff4f4f4),
-                  child: const Icon(
-                    CupertinoIcons.camera_fill,
-                    color: Colors.black,
-                    size: 18,
-                  ),
-                ),
-                const SizedBox(width: 13),
-                CircleAvatar(
-                  radius: 15,
-                  backgroundColor: const Color(0xfff4f4f4),
-                  child: const Icon(Icons.edit, color: Colors.black, size: 20),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-
-            SizedBox(
-              height: 170,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Updates',
+                style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 5),
+              const CustomUpdateSearchTextField(),
+              const SizedBox(height: 30),
+              Row(
                 children: [
-                  Stories(),
-                  SizedBox(width: 5),
-                  StoryDetailsListView(),
+                  const Text(
+                    'Status',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                  ),
+                  const Spacer(),
+                  CircleAvatar(
+                    radius: 15,
+                    backgroundColor: const Color(0xfff4f4f4),
+                    child: const Icon(
+                      CupertinoIcons.camera_fill,
+                      color: Colors.black,
+                      size: 18,
+                    ),
+                  ),
+                  const SizedBox(width: 13),
+                  CircleAvatar(
+                    radius: 15,
+                    backgroundColor: const Color(0xfff4f4f4),
+                    child: const Icon(
+                      Icons.edit,
+                      color: Colors.black,
+                      size: 20,
+                    ),
+                  ),
                 ],
               ),
-            ),
-          ],
+              const SizedBox(height: 20),
+
+              SizedBox(
+                height: 170,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    Stories(),
+                    SizedBox(width: 5),
+                    StoryDetailsListView(),
+                  ],
+                ),
+              ),
+              SizedBox(height: 30),
+              Row(
+                children: [
+                  Text(
+                    'Channels',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                  ),
+                  Spacer(),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: Color(0xfff4f4f4),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 5,
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Explore',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10),
+              ChannelsListView(),
+            ],
+          ),
         ),
       ),
     );
