@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:whats_task/screens/chats_screen/views/chats_screen.dart';
+import 'package:whats_task/screens/status_screen/views/status_screen.dart';
 
 class MainViewController extends GetxController {
   var selectedIndex = 0.obs;
@@ -17,7 +18,7 @@ class MainView extends StatelessWidget {
   final MainViewController controller = Get.put(MainViewController());
 
   final List<Widget> screens = [
-    Center(child: Text('Updates')),
+    StatusScreen(),
     Center(child: Text('Calls')),
     Center(child: Text('Communities')),
     ChatsScreen(),
